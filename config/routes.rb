@@ -2,8 +2,10 @@ Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
 
-  resources :lists, only: [ :index, :show, :new, :create, :destroy ]
-  resources :movies, only: [ :show, :create, :destroy ]
+  resources :lists, only: [ :index, :show, :new, :create, :destroy ] do
+    resources :recommendations, only: [ :show, :create ]
+  end
+    resources :recommendations, only: [ :destroy ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 
