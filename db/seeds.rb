@@ -1,9 +1,16 @@
+# db/seeds.rb
 require "json"
 require "open-uri"
 
+abort "Don't run these seeds in production!" if Rails.env.production?
+
 puts "Cleaning the database..."
+Message.destroy_all
+Chat.destroy_all
+Recommendation.destroy_all
 List.destroy_all
 Movie.destroy_all
+User.destroy_all
 
 base_url = "https://tmdb.lewagon.com/movie/top_rated"
 image_url = "https://image.tmdb.org/t/p/w500"
@@ -31,5 +38,11 @@ while Movie.count < target && page <= 20
 
   page += 1
 end
+puts "#{Movie.count} movies created."
 
-puts "Done! #{Movie.count} movies created."
+puts "Creating test user..."
+user = User.create!(email: "test@example.com", password: "password")
+user.lists.create!(name: "My first list")
+puts "Test user ready: test@example.com / password"
+
+puts "Done!"
