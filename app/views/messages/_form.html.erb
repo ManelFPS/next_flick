@@ -1,0 +1,7 @@
+<%= simple_form_for [chat, message] do |f| %>
+  <%= f.input :content,
+        label: false,
+        placeholder: "Ask for a recommendation, like 80s sci-fi...",
+        required: true %>
+  <%= f.button :submit, "Send", class: "btn btn-primary" %>
+<% end %>
