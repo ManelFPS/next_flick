@@ -7,7 +7,7 @@
   <div class="cards">
     <% @lists.each do |list| %>
       <%= link_to list_path(list), class: "list-card",
-            style: "background-image: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('#{list.cover}')" do %>
+            style: "background-image: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('#{list.image_url}')" do %>
         <span><%= list.name %></span>
       <% end %>
     <% end %>

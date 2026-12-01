@@ -29,4 +29,8 @@ class ListsController < ApplicationController
   def set_list
     @list = current_user.lists.find(params[:id])
   end
+
+  def list_params
+    params.require(:list).permit(:name, :image_url)
+  end
 end
