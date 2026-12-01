@@ -1,0 +1,13 @@
+<div class="container my-4">
+  <%= link_to "← #{@list.name}", list_path(@list) %>
+
+  <h1 class="mt-2">Chat for <%= @list.name %></h1>
+
+  <div id="messages" class="my-4">
+    <%= render @messages %>
+  </div>
+
+  <div id="new_message_container">
+    <%= render "messages/form", chat: @chat, message: @message %>
+  </div>
+</div>
