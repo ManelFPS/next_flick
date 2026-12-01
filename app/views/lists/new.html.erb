@@ -1,0 +1,11 @@
+<div class="container mt-4">
+  <h1>Create new Movie list</h1>
+
+  <%= simple_form_for @list do |f| %>
+    <%= f.input :name, placeholder: "Enter movie title" %>
+    <%= f.input :image_url, placeholder: "Paste an image URL" %>
+    <%= f.submit "Create new movie list", class: "btn btn-primary" %>
+  <% end %>
+
+  <% link_to "Back to lists", lists_path, class: "btn btn-secondary mt-3" %>
+</div>
