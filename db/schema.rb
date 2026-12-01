@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_093945) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,7 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["list_id"], name: "index_chats_on_list_id"
+    t.index ["list_id"], name: "index_chats_on_list_id", unique: true
     t.index ["user_id"], name: "index_chats_on_user_id"
   end
 
@@ -27,6 +27,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_lists_on_user_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -40,13 +42,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
 
   create_table "movies", force: :cascade do |t|
     t.string "title"
-    t.string "genre"
-    t.integer "year"
     t.float "rating"
     t.string "overview"
     t.string "poster_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "tmdb_id"
+    t.integer "genre_ids", default: [], null: false, array: true
+    t.date "release_date"
+    t.index ["tmdb_id"], name: "index_movies_on_tmdb_id", unique: true
   end
 
   create_table "recommendations", force: :cascade do |t|
@@ -54,6 +58,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
     t.bigint "list_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["list_id", "movie_id"], name: "index_recommendations_on_list_id_and_movie_id", unique: true
     t.index ["list_id"], name: "index_recommendations_on_list_id"
     t.index ["movie_id"], name: "index_recommendations_on_movie_id"
   end
@@ -72,6 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_155144) do
 
   add_foreign_key "chats", "lists"
   add_foreign_key "chats", "users"
+  add_foreign_key "lists", "users"
   add_foreign_key "messages", "chats"
   add_foreign_key "recommendations", "lists"
   add_foreign_key "recommendations", "movies"
