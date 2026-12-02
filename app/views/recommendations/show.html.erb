@@ -1,0 +1,46 @@
+<div class="container my-5">
+  <div class="mb-4">
+    <%= link_to list_path(@list), class: "btn btn-outline-secondary btn-sm" do %>
+      <i class="fa-solid fa-arrow-left"></i> Back to <%= @list.name %>
+    <% end %>
+  </div>
+
+  <div class="card shadow-sm border-0 overflow-hidden">
+    <div class="row g-0">
+      <% if @recommendation.respond_to?(:poster_url) && @recommendation.poster_url.present? %>
+        <div class="col-md-4">
+          <%= image_tag @recommendation.poster_url, alt: @recommendation.title, class: "img-fluid w-100 h-100 object-fit-cover" %>
+        </div>
+      <% end %>
+
+      <div class="<%= (@recommendation.respond_to?(:poster_url) && @recommendation.poster_url.present?) ? 'col-md-8' : 'col-12' %>">
+        <div class="card-body p-4 d-flex flex-column h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 class="card-title h2 mb-0"><%= @recommendation.title %></h1>
+
+            <% if @recommendation.respond_to?(:rating) && @recommendation.rating.present? %>
+              <span class="badge bg-warning text-dark fs-6">
+                <i class="fa-solid fa-star"></i> <%= @recommendation.rating %> / 10
+              </span>
+            <% end %>
+          </div>
+
+          <h5 class="text-muted mt-2">Overview</h5>
+          <p class="card-text fs-5 lh-base">
+            <%= @recommendation.overview.presence || "No overview available for this movie." %>
+          </p>
+
+          <div class="mt-auto pt-4 border-top d-flex justify-content-between align-items-center">
+            <%= link_to "Back to list", list_path(@list), class: "btn btn-secondary" %>
+
+            <%= link_to recommendation_path(@recommendation),
+                        data: { turbo_method: :delete, turbo_confirm: "Remove #{@recommendation.title} from #{@list.name}?" },
+                        class: "btn btn-outline-danger" do %>
+              <i class="fa-regular fa-trash-can"></i> Remove from list
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
