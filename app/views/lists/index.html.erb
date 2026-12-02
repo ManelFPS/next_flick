@@ -31,3 +31,9 @@
     </div>
   <% end %>
 </div>
+<%= link_to list_path(list), class: "text-decoration-none" do %>
+  <div class="card-category">
+    <h3><%= list.name %></h3>
+    <p><%= pluralize(list.movies.count, "movie") %></p>
+  </div>
+<% end %>
