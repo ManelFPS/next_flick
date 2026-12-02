@@ -42,6 +42,14 @@
                 <p class="card-text text-muted small flex-grow-1"><%= movie.overview %></p>
               <% end %>
             </div>
+            <!-- Delete action -->
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+              <%= button_to "Remove from list",
+                    list_recommendation_path(@list, recommendation),
+                    method: :delete,
+                    class: "btn btn-sm btn-outline-danger w-100",
+                    form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } %>
+            </div>
           </div>
         </div>
       <% end %>
