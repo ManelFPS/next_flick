@@ -1,17 +1,12 @@
 class ListsController < ApplicationController
-  before_action :set_list, only: :destroy
+  before_action :set_list, only: %i[show destroy]
 
   def index
-    @lists = List.all
+    @lists = current_user.lists
   end
 
   def show
-    @list = List.find(params[:id])
-  end
-
-  def destroy
-    @list.destroy
-    redirect_to lists_path, notice: "List deleted.", status: :see_other
+    @recommendations = @list.recommendations.includes(:movie)
   end
 
   def new
@@ -26,6 +21,11 @@ class ListsController < ApplicationController
     else
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @list.destroy
+    redirect_to lists_path, notice: "List deleted.", status: :see_other
   end
 
   private

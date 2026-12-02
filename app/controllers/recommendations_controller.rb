@@ -3,7 +3,13 @@ class RecommendationsController < ApplicationController
     @list = List.find(params[:list_id])
     @movie = Movie.new
   end
-
+  
+  def show
+    @list = List.find(params[:list_id])
+    @recommendation = @list.recommendations.find(params[:id])
+    @movie = @recommendation.movie
+  end
+  
   def create # rubocop:disable Metrics/MethodLength
     @list = List.find(params[:list_id])
     @movie = Movie.new(movie_params)
