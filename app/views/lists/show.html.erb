@@ -13,7 +13,7 @@
     </div>
   </div>
 
-  <!-- Movies Grid with Photo & Rating -->
+  <!-- Movies Grid with Photo, Rating & Show Button -->
   <% if @recommendations.any? %>
     <div class="row g-4">
       <% @recommendations.each do |recommendation| %>
@@ -42,6 +42,11 @@
               <% if movie.try(:overview).present? %>
                 <p class="card-text text-muted small flex-grow-1"><%= movie.overview %></p>
               <% end %>
+
+              <!-- Standalone Movie Show Button -->
+              <div class="mt-3">
+                <%= link_to "Show", movie_path(movie), class: "btn btn-outline-primary btn-sm w-100" %>
+              </div>
             </div>
           </div>
         </div>

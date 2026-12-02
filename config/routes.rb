@@ -7,7 +7,8 @@ Rails.application.routes.draw do
     resources :chats, only: [:create]
   end
 
-  resources :recommendations, only: [:destroy]
+  resources :movies, only: [:index, :show]
+  resources :recommendations, only: [:create, :destroy]
 
   resources :chats, only: [:show] do
     resources :messages, only: [:create]

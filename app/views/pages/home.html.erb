@@ -1,5 +1,69 @@
-<div class="container text-center mt-5">
-  <h1>Welcome to NextFlick</h1>
-  <p>Your personal Movie AI Assistant.</p>
-  <%= link_to "Create a new list", new_list_path, class: "btn btn-primary mt-3" %>
+<div class="container py-5">
+  <!-- Hero Banner -->
+  <div class="text-center py-4 mb-5">
+    <h1 class="display-5 fw-bold mb-2">Welcome to NextFlick</h1>
+    <p class="lead text-muted mb-4">Your personal Movie AI Assistant.</p>
+    <%= link_to "Create a new list", new_list_path, class: "btn btn-primary btn-lg px-4" %>
+  </div>
+
+  <!-- Featured Movies Grid -->
+  <div class="border-top pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="h4 mb-1">Top Rated Movies</h2>
+        <p class="text-muted small mb-0">Pick a movie and add it straight to your favorite list</p>
+      </div>
+      <% if defined?(movies_path) %>
+        <%= link_to "See all movies →", movies_path, class: "btn btn-outline-secondary btn-sm" %>
+      <% end %>
+    </div>
+
+    <div class="row g-4">
+      <% @movies.each do |movie| %>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            <% if movie.poster_url.present? %>
+              <%= image_tag movie.poster_url, alt: movie.title, class: "card-img-top", style: "aspect-ratio: 2 / 3; object-fit: cover;" %>
+            <% else %>
+              <div class="bg-dark text-white d-flex align-items-center justify-content-center" style="aspect-ratio: 2 / 3;">
+                <span class="text-muted">No poster</span>
+              </div>
+            <% end %>
+
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h5 class="card-title h6 mb-0"><%= movie.title %></h5>
+                <% if movie.rating.present? %>
+                  <span class="badge bg-warning text-dark flex-shrink-0">★ <%= movie.rating.round(1) %></span>
+                <% end %>
+              </div>
+
+              <p class="card-text text-muted small flex-grow-1"><%= truncate(movie.overview, length: 85) %></p>
+
+              <!-- Actions: Show Details & Add to Favorite List -->
+              <div class="d-grid gap-2 mt-2">
+                <% if defined?(movie_path) %>
+                  <%= link_to "Show", movie_path(movie), class: "btn btn-outline-primary btn-sm" %>
+                <% end %>
+
+                <% if user_signed_in? %>
+                  <% if @lists.any? %>
+                    <%= form_with url: recommendations_path, scope: :recommendation, class: "d-flex gap-1" do |f| %>
+                      <%= f.hidden_field :movie_id, value: movie.id %>
+                      <%= f.collection_select :list_id, @lists, :id, :name, {}, { class: "form-select form-select-sm" } %>
+                      <%= f.submit "+ Add", class: "btn btn-success btn-sm" %>
+                    <% end %>
+                  <% else %>
+                    <%= link_to "Create a list to add", new_list_path, class: "btn btn-outline-secondary btn-sm" %>
+                  <% end %>
+                <% else %>
+                  <%= link_to "Log in to save", new_user_session_path, class: "btn btn-outline-secondary btn-sm" %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </div>
