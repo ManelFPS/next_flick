@@ -1,4 +1,3 @@
-# db/seeds.rb
 require "json"
 require "open-uri"
 
@@ -42,7 +41,10 @@ puts "#{Movie.count} movies created."
 
 puts "Creating test user..."
 user = User.create!(email: "test@example.com", password: "password")
-user.lists.create!(name: "My first list")
+list = user.lists.create!(name: "My first list")
 puts "Test user ready: test@example.com / password"
+
+puts "Adding a movie to the test list..."
+list.recommendations.create!(movie: Movie.first)
 
 puts "Done!"
