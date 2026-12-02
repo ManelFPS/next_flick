@@ -40,9 +40,55 @@ while Movie.count < target && page <= 20
 end
 puts "#{Movie.count} movies created."
 
-puts "Creating test user..."
+puts "Creating test user and lists..."
 user = User.create!(email: "test@example.com", password: "password")
 user.lists.create!(name: "My first list")
-puts "Test user ready: test@example.com / password"
 
+hulk_list = user.lists.create!(
+  name: "Hulk",
+  image_url: "#{image_url}/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg"
+)
+
+sample_movies = [
+  {
+    tmdb_id: 1724,
+    title: "The Incredible Hulk",
+    overview: "Bruce Banner searches for a cure to his gamma radiation poisoning while on the run.",
+    rating: 6.7,
+    poster_url: "#{image_url}/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg"
+  },
+  {
+    tmdb_id: 24428,
+    title: "The Avengers",
+    overview: "Earth's mightiest heroes unite.",
+    rating: 8.0,
+    poster_url: "#{image_url}/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg"
+  },
+  {
+    tmdb_id: 284053,
+    title: "Thor: Ragnarok",
+    overview: "Thor must escape Sakaar to save Asgard.",
+    rating: 7.9,
+    poster_url: "#{image_url}/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg"
+  },
+  {
+    tmdb_id: 299534,
+    title: "Avengers: Endgame",
+    overview: "The Avengers assemble once more.",
+    rating: 8.4,
+    poster_url: "#{image_url}/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+  }
+]
+
+sample_movies.each do |attrs|
+  movie = Movie.find_or_create_by!(tmdb_id: attrs[:tmdb_id]) do |new_movie|
+    new_movie.title      = attrs[:title]
+    new_movie.overview   = attrs[:overview]
+    new_movie.rating     = attrs[:rating]
+    new_movie.poster_url = attrs[:poster_url]
+  end
+  Recommendation.find_or_create_by!(list: hulk_list, movie: movie)
+end
+
+puts "Test user ready: test@example.com / password"
 puts "Done!"
