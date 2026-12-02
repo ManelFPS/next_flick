@@ -5,6 +5,10 @@ class ListsController < ApplicationController
     @lists = List.all
   end
 
+  def show
+    @list = List.find(params[:id])
+  end
+
   def destroy
     @list.destroy
     redirect_to lists_path, notice: "List deleted.", status: :see_other

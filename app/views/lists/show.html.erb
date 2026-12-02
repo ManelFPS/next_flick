@@ -1,1 +1,16 @@
 <%= button_to "Delete this list", list_path(@list), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete \"#{@list.name}\"? This can't be undone." } } %>
+<%= link_to "Add a new movie", new_list_recommendation_path(@list), class: "btn btn-green" %>
+
+<h2>Movies in this list</h2>
+
+<% @list.movies.each do |movie| %>
+  <div class="movie-card">
+    <h3><%= movie.title %></h3>
+    <p><%= movie.overview %></p>
+    <p>Rating: <%= movie.rating %></p>
+
+    <% if movie.poster_url.present? %>
+      <%= image_tag movie.poster_url, width: 150 %>
+    <% end %>
+  </div>
+<% end %>

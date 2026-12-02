@@ -12,7 +12,7 @@ class Movie < ApplicationRecord
   has_many :lists, through: :recommendations
 
   validates :title, presence: true
-  validates :tmdb_id, presence: true, uniqueness: true
+  validates :tmdb_id, presence: true, uniqueness: true, allow_nil: true
 
   def genre_names
     genre_ids.filter_map { |id| GENRES[id] }
