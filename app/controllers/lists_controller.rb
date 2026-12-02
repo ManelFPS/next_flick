@@ -6,7 +6,7 @@ class ListsController < ApplicationController
   end
 
   def show
-    @movies = @list.movies
+    @recommendations = @list.recommendations.includes(:movie)
   end
 
   def new
