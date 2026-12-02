@@ -5,7 +5,7 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      # AI reply goes here (see below)
+      add_assistant_reply
       redirect_to chat_path(@chat)
     else
       @list = @chat.list
@@ -15,6 +15,14 @@ class MessagesController < ApplicationController
   end
 
   private
+
+  def add_assistant_reply
+    reply = @chat.ai_reply(@message)
+    @chat.messages.create!(role: "assistant", content: reply)
+  rescue RubyLLM::Error => e
+    Rails.logger.error("AI reply failed: #{e.message}")
+    flash[:alert] = "The assistant couldn't answer right now. Please try again."
+  end
 
   def message_params
     params.require(:message).permit(:content)
