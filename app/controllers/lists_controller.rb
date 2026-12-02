@@ -2,7 +2,7 @@ class ListsController < ApplicationController
   before_action :set_list, only: :destroy
 
   def index
-    @lists = List.all
+    @lists = current_user.lists
   end
 
   def destroy
