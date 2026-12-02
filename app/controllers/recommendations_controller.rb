@@ -3,13 +3,13 @@ class RecommendationsController < ApplicationController
     @list = List.find(params[:list_id])
     @movie = Movie.new
   end
-  
+
   def show
     @list = List.find(params[:list_id])
     @recommendation = @list.recommendations.find(params[:id])
     @movie = @recommendation.movie
   end
-  
+
   def create # rubocop:disable Metrics/MethodLength
     @list = List.find(params[:list_id])
     @movie = Movie.new(movie_params)
@@ -28,6 +28,13 @@ class RecommendationsController < ApplicationController
     else
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @list = current_user.lists.find(params[:list_id])
+    recommendation = @list.recommendations.find(params[:id])
+    recommendation.destroy
+    redirect_to list_path(@list), status: :see_other, notice: "Movie removed from list."
   end
 
   private
