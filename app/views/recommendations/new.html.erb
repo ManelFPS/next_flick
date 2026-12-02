@@ -1,0 +1,11 @@
+<h2>Add movie to <%= @list.name %><h2>
+
+<%= simple_form_for @movie, url: list_recommendations_path(@list) do |f| %>
+  <%= f.input :title %>
+  <%= f.input :rating %>
+  <%= f.input :overview %>
+  <%= f.input :poster_url %>
+  <%= f.input :release_date %>
+
+  <%= f.submit "Add movie" %>
+<% end %>
