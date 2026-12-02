@@ -1,1 +1,15 @@
+<h1><%= @list.name %></h1>
+<p><%= pluralize(@recommendations.size, "movie") %></p>
+
+<% if @recommendations.any? %>
+  <ul>
+    <% @recommendations.each do |recommendation| %>
+      <li><%= recommendation.movie.title %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This list is empty. Chat with the assistant to add some movies!</p>
+<% end %>
+
+<%= button_to "Chat with the assistant", list_chats_path(@list), class: "btn btn-primary mb-3" %>
 <%= button_to "Delete this list", list_path(@list), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete \"#{@list.name}\"? This can't be undone." } } %>
