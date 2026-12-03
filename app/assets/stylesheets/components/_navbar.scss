@@ -20,9 +20,24 @@
     box-shadow: 0 0 10px rgba(144, 80, 255, 0.7);
   }
 
-  .dropdown-menu {
-    background: #171026;
-    border: 1px solid #9050ff;
+  form {
+    margin: 0;
+  }
+
+  .nf-logout {
+    padding: 6px 16px;
+    border: 1px solid #8444f5;
+    border-radius: 8px;
+    color: #e4d6ff;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      border-color: #8444f5;
+      background: #8444f5;
+      color: #fff;
+    }
   }
 }
 
