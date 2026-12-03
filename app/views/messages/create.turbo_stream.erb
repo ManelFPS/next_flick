@@ -20,3 +20,9 @@
   <%= render "messages/feedback",
              error: @reply_error || @message.errors.full_messages.to_sentence.presence %>
 <% end %>
+
+<% if @message.persisted? %>
+  <%= turbo_stream.update "movie_list" do %>
+    <%= render "chats/movie_list", movies: @movies %>
+  <% end %>
+<% end %>

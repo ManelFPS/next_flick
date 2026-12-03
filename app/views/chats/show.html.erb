@@ -1,18 +1,32 @@
 <div class="container my-4">
   <%= link_to "← #{@list.name}", list_path(@list) %>
 
-  <h1 class="mt-2">Chat for <%= @list.name %></h1>
+  <h1 class="mt-2 mb-4">Chat for <%= @list.name %></h1>
 
-  <div id="messages" class="my-4">
-    <%= render @messages %>
-  </div>
+  <div class="row g-4">
 
-  <div id="chat_feedback">
-    <%= render "messages/feedback",
-               error: flash[:alert] || @message.errors.full_messages.to_sentence.presence %>
-  </div>
+    <div class="col-12 col-lg-8">
 
-  <div id="new_message_container">
-    <%= render "messages/form", chat: @chat, message: @message %>
+      <div id="messages" class="mb-4">
+        <%= render @messages %>
+      </div>
+
+      <div id="chat_feedback">
+        <%= render "messages/feedback",
+                   error: flash[:alert] || @message.errors.full_messages.to_sentence.presence %>
+      </div>
+
+      <div id="new_message_container">
+        <%= render "messages/form", chat: @chat, message: @message %>
+      </div>
+
+    </div>
+
+    <aside class="col-12 col-lg-4">
+      <div id="movie_list" class="border rounded p-3">
+        <%= render "chats/movie_list", movies: @movies %>
+      </div>
+    </aside>
+
   </div>
 </div>

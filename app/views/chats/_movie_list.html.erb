@@ -1,0 +1,37 @@
+<h4 class="mb-3">Your movies (<%= movies.size %>)</h4>
+
+<% if movies.empty? %>
+  <p class="opacity-75">
+    Your list is empty. Ask NextFlick for some recommendations!
+  </p>
+<% else %>
+  <% movies.each do |movie| %>
+    <div class="d-flex align-items-center gap-3 border-bottom py-3">
+
+      <% if movie.poster_url.present? %>
+        <%= image_tag movie.poster_url,
+                      alt: "#{movie.title} poster",
+                      width: 48,
+                      height: 72,
+                      class: "rounded flex-shrink-0 object-fit-cover" %>
+      <% end %>
+
+      <div>
+        <h6 class="mb-1"><%= movie.title %></h6>
+
+        <% if movie.release_date.present? %>
+          <div class="small opacity-75">
+            <%= movie.release_date.year %>
+          </div>
+        <% end %>
+
+        <% if movie.rating.present? %>
+          <div class="small">
+            ★ <%= number_with_precision(movie.rating, precision: 1) %>/10
+          </div>
+        <% end %>
+      </div>
+
+    </div>
+  <% end %>
+<% end %>
