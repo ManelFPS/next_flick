@@ -1,36 +1,77 @@
-<div class="container my-4" data-controller="chat">
-  <%= link_to "← #{@list.name}", list_path(@list) %>
+<div class="container py-3 chat-page" data-controller="chat">
+  <%= link_to "← Back to list", list_path(@list), class: "nf-back" %>
 
-  <h1 class="mt-2 mb-4">Chat for <%= @list.name %></h1>
+  <header class="nf-header pb-2 mb-3 mt-2">
+    <h1><%= @list.name %></h1>
+    <p>Discover movies and build your list with NextFlick.</p>
+  </header>
 
   <div class="row g-4">
 
-    <div class="col-12 col-lg-8">
+    <div class="col-12 col-lg-8 d-flex">
+      <section class="chat-panel w-100">
 
-      <div id="messages"
-           class="mb-4 overflow-auto pe-3"
-           style="height: 55vh;"
-           data-chat-target="messages">
-        <%= render @messages %>
-      </div>
+        <div class="chat-panel-header">
+          <div class="d-flex align-items-center gap-2">
+            <span class="nf-reel" aria-hidden="true"></span>
+            <h2>NextFlick Assistant</h2>
+          </div>
+          <span class="chat-panel-subtitle">Your personal movie guide</span>
+        </div>
 
-      <div id="chat_feedback">
-        <%= render "messages/feedback",
-                   error: flash[:alert] || @message.errors.full_messages.to_sentence.presence %>
-      </div>
+        <div id="messages"
+             class="chat-messages"
+             data-chat-target="messages">
 
-      <div id="new_message_container">
-        <%= render "messages/form", chat: @chat, message: @message %>
-      </div>
+          <% if @messages.empty? %>
+            <div class="chat-welcome">
+              <span class="nf-reel chat-welcome-icon" aria-hidden="true"></span>
 
+              <h2>Find your next favourite movie.</h2>
+
+              <p>
+                Tell me what you're in the mood for, and I'll help
+                you discover movies and build your list.
+              </p>
+
+              <div class="chat-example-prompts">
+                <span>Recommend some underrated sci-fi movies.</span>
+                <span>Find and add three highly rated horror movies.</span>
+                <span>Help me plan a movie night.</span>
+              </div>
+            </div>
+          <% end %>
+
+          <%= render @messages %>
+        </div>
+
+        <div class="chat-thinking" role="status">
+          <span class="chat-thinking-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          NextFlick is thinking...
+        </div>
+
+        <div class="chat-composer">
+          <div id="chat_feedback">
+            <%= render "messages/feedback",
+                       error: flash[:alert] || @message.errors.full_messages.to_sentence.presence %>
+          </div>
+
+          <div id="new_message_container">
+            <%= render "messages/form", chat: @chat, message: @message %>
+          </div>
+        </div>
+
+      </section>
     </div>
 
-    <aside class="col-12 col-lg-4">
-      <div id="movie_list"
-           class="border rounded p-3 overflow-auto"
-           style="max-height: 55vh;">
+    <aside class="col-12 col-lg-4 d-flex">
+      <section id="movie_list" class="chat-panel w-100">
         <%= render "chats/movie_list", movies: @movies %>
-      </div>
+      </section>
     </aside>
 
   </div>
