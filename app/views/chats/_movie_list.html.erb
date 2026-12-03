@@ -1,0 +1,58 @@
+<div class="chat-panel-header">
+  <div class="d-flex align-items-center justify-content-between">
+    <h2>Your movies</h2>
+    <span class="chat-movie-count"><%= movies.size %></span>
+  </div>
+
+  <span class="chat-panel-subtitle">Your collection, updated as you chat</span>
+</div>
+
+<div class="chat-movie-items">
+
+  <% if movies.empty? %>
+    <div class="chat-empty-list">
+      <i class="fa fa-film" aria-hidden="true"></i>
+
+      <h3>No movies yet</h3>
+
+      <p>Ask NextFlick for recommendations to start building your list.</p>
+    </div>
+  <% else %>
+    <% movies.each do |movie| %>
+      <div class="chat-movie">
+
+        <% if movie.poster_url.present? %>
+          <%= image_tag movie.poster_url,
+                        alt: "#{movie.title} poster",
+                        width: 56,
+                        height: 84,
+                        loading: "lazy",
+                        class: "chat-movie-poster" %>
+        <% else %>
+          <div class="chat-movie-poster chat-poster-placeholder">
+            <i class="fa fa-film" aria-hidden="true"></i>
+          </div>
+        <% end %>
+
+        <div class="chat-movie-details">
+          <h3><%= movie.title %></h3>
+
+          <% if movie.release_date.present? %>
+            <div class="chat-movie-year">
+              <%= movie.release_date.year %>
+            </div>
+          <% end %>
+
+          <% if movie.rating.present? %>
+            <div class="chat-movie-rating">
+              <span aria-hidden="true">★</span>
+              <%= number_with_precision(movie.rating, precision: 1) %>/10
+            </div>
+          <% end %>
+        </div>
+
+      </div>
+    <% end %>
+  <% end %>
+
+</div>

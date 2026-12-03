@@ -1,13 +1,26 @@
 <% if message.role == "user" %>
-  <div class="d-flex justify-content-end mb-2">
-    <div class="bg-light px-3 pt-3 pb-1 rounded-pill">
-      <%= simple_format(message.content) %>
+  <div id="<%= dom_id(message) %>"
+       class="chat-message chat-message-user"
+       data-chat-target="message">
+
+    <div class="chat-user-bubble">
+      <%= simple_format(h(message.content)) %>
     </div>
+
   </div>
 <% else %>
-  <div class="d-flex justify-content-start mb-4">
-    <div class="px-3 pt-3 pb-1">
-      <%= simple_format(message.content) %>
+  <div id="<%= dom_id(message) %>"
+       class="chat-message chat-message-assistant"
+       data-chat-target="message">
+
+    <div class="chat-assistant-label">
+      <span class="nf-reel" aria-hidden="true"></span>
+      <span>NextFlick</span>
     </div>
+
+    <div class="chat-assistant-content">
+      <%= render_markdown(message.content) %>
+    </div>
+
   </div>
 <% end %>

@@ -5,23 +5,44 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      add_assistant_reply
-      redirect_to chat_path(@chat)
+      @assistant_message = add_assistant_reply
+      respond_with_messages
     else
-      @list = @chat.list
-      @messages = @chat.messages.order(:created_at)
-      render "chats/show", status: :unprocessable_entity
+      respond_with_invalid_message
     end
   end
 
   private
+
+  def respond_with_messages
+    @movies = @chat.list.movies.alphabetically.to_a
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to chat_path(@chat), status: :see_other, alert: @reply_error }
+    end
+  end
+
+  def respond_with_invalid_message
+    respond_to do |format|
+      format.turbo_stream { render :create, status: :unprocessable_entity }
+
+      format.html do
+        @list = @chat.list
+        @messages = @chat.messages.order(:created_at)
+        @movies = @list.movies.alphabetically.to_a
+        render "chats/show", status: :unprocessable_entity
+      end
+    end
+  end
 
   def add_assistant_reply
     reply = @chat.ai_reply(@message)
     @chat.messages.create!(role: "assistant", content: reply)
   rescue RubyLLM::Error => e
     Rails.logger.error("AI reply failed: #{e.message}")
-    flash[:alert] = "The assistant couldn't answer right now. Please try again."
+    @reply_error = "The assistant couldn't finish responding. Check your list before trying again."
+    nil
   end
 
   def message_params

@@ -75,3 +75,5 @@ group :test do
 end
 
 gem "ruby_llm", "~> 2.2"
+
+gem "kramdown", "~> 2.6"

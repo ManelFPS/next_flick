@@ -54,15 +54,21 @@
 }
 
 // film reel drawn in CSS
+// Film reel matching the NextFlick banner logo
 .nf-reel {
   width: 24px;
   height: 24px;
   margin-left: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 24%, #0d0916 3px, transparent 4px),
-    radial-gradient(circle at 76% 50%, #0d0916 3px, transparent 4px),
-    radial-gradient(circle at 50% 76%, #0d0916 3px, transparent 4px),
-    radial-gradient(circle at 24% 50%, #0d0916 3px, transparent 4px),
-    #9050ff;
+  background: #9050ff;
+
+  mask-image:
+    radial-gradient(circle at 30% 30%, transparent 3px, black 3.5px),
+    radial-gradient(circle at 70% 30%, transparent 3px, black 3.5px),
+    radial-gradient(circle at 30% 70%, transparent 3px, black 3.5px),
+    radial-gradient(circle at 70% 70%, transparent 3px, black 3.5px),
+    radial-gradient(circle at 50% 50%, transparent 1.5px, black 2px);
+
+  mask-composite: intersect;
 }

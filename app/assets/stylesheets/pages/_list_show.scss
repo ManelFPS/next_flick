@@ -1,0 +1,84 @@
+.nf-list-show {
+  // Movie cards
+
+  .nf-movie-card {
+    background: #151023;
+    color: #f7f4fc;
+    border: 1px solid #2b2140;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: #f7f4fc;
+      overflow-wrap: anywhere;
+    }
+
+    .card-text {
+      color: #bdb4cf;
+      line-height: 1.6;
+    }
+  }
+
+  .nf-movie-poster {
+    height: 320px;
+    object-fit: cover;
+  }
+
+  // Rating and movie count badges
+
+  .nf-movie-rating,
+  .nf-movie-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: #2c1b52;
+    color: #e4d6ff;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .nf-movie-rating {
+    flex-shrink: 0;
+
+    span {
+      color: #a56bff;
+    }
+  }
+
+  // Action buttons
+
+  .nf-action {
+    border-radius: 8px;
+  }
+
+  .card-footer .nf-action {
+    padding: 8px 14px;
+  }
+
+  // Empty list
+
+  .nf-movie-empty {
+    background: #151023;
+
+    i {
+      font-size: 2rem;
+      color: #a56bff;
+    }
+
+    h4 {
+      color: #f7f4fc;
+      font-weight: 700;
+    }
+
+    p {
+      color: #bdb4cf;
+    }
+  }
+}
