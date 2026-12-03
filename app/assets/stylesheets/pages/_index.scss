@@ -1,2 +1,55 @@
 // Import page-specific CSS files here.
 @import "home";
+.nf-header {
+  border-bottom: 1px solid #2b2140;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #a89fbb;
+  }
+}
+
+.nf-lists .nf-btn {
+  margin-top: 0;
+  padding: 10px 20px;
+}
+
+.nf-card {
+  overflow: hidden;
+  border: 1px solid #2b2140;
+  border-radius: 12px;
+  background: #151023;
+  color: #f7f4fc;
+  transition: transform 0.2s, border-color 0.2s;
+
+  small {
+    color: #a89fbb;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: #8444f5;
+    color: #f7f4fc;
+  }
+}
+
+.nf-initial {
+  background: linear-gradient(135deg, #2c1b52, #171026);
+  color: #b78cff;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.nf-empty {
+  border: 1px dashed #4a3570;
+  border-radius: 12px;
+  color: #bdb4cf;
+}

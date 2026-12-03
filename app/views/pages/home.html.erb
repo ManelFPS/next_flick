@@ -1,5 +1,28 @@
-<div class="container text-center mt-5">
-  <h1>Welcome to NextFlick</h1>
-  <p>Your personal Movie AI Assistant.</p>
-  <%= link_to "Create a new list", new_list_path, class: "btn btn-primary mt-3" %>
-</div>
+<main class="nf-home">
+  <section class="nf-hero">
+    <%= image_tag "nextflick_banner.png", class: "nf-banner", alt: "NextFlick" %>
+    <div class="nf-hero-text">
+      <h1>Find your next favourite <span>movie</span></h1>
+      <p>Your personal Movie AI Assistant.</p>
+      <%= link_to "Create a new list", new_list_path, class: "btn nf-btn" %>
+    </div>
+  </section>
+
+  <section class="nf-steps">
+    <article>
+      <b>First Step</b>
+      <h2>Create your own movie list</h2>
+      <p>Start a list for any mood or occasion</p>
+    </article>
+    <article>
+      <b>Second step</b>
+      <h2>Ask the assistant for movie recommendations</h2>
+      <p>Describe what you feel like watching</p>
+    </article>
+    <article>
+      <b>Third step</b>
+      <h2>Save your movie recommendations in your list</h2>
+      <p>Save and watch later</p>
+    </article>
+  </section>
+</main>

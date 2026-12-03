@@ -8,20 +8,19 @@
     </div>
 
     <!-- Manuel's exact wired actions -->
-    <div class="d-flex gap-2 mt-3 mt-md-0">
+    <div class="nf-actions mt-3 mt-md-0">
       <%= link_to "Add a new movie",
             new_list_recommendation_path(@list),
-            class: "btn text-white",
-            style: "background-color: #198754;" %>
+            class: "btn nf-action nf-action-secondary" %>
 
       <%= button_to "Chat with the assistant",
             list_chats_path(@list),
-            class: "btn btn-primary" %>
+            class: "btn nf-action nf-action-primary" %>
 
       <%= button_to "Delete this list",
             list_path(@list),
             method: :delete,
-            class: "btn btn-outline-danger",
+            class: "btn nf-action nf-action-danger",
             form: { data: { turbo_confirm: "Delete \"#{@list.name}\"? This can't be undone." } } %>
     </div>
   </div>
@@ -52,7 +51,7 @@
               <%= button_to "Remove from list",
                     list_recommendation_path(@list, recommendation),
                     method: :delete,
-                    class: "btn btn-sm btn-outline-danger w-100",
+                    class: "btn btn-sm nf-action nf-action-danger w-100",
                     form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } %>
             </div>
           </div>
