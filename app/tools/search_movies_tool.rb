@@ -1,7 +1,7 @@
 class SearchMoviesTool < RubyLLM::Tool
   description "Searches TMDB for movies by title and returns verified movie information."
 
-  param :query, desc: "The title of the movie to search for"
+  parameter :query, description: "The title of the movie to search for"
 
   MAX_RESULTS = 5
 
