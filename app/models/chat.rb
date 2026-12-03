@@ -67,6 +67,28 @@ class Chat < ApplicationRecord
       - For broad removal requests, such as removing an entire genre or clearing the list,
         identify the affected movies and obtain confirmation before removing anything.
       - Never interpret a rejection, hesitation or change of subject as permission.
+      - Ask for clarification if a movie or requested action is ambiguous.
+
+      MOVIE IDENTIFICATION AND AMBIGUITY:
+      - When the user requests adding a movie by title, search TMDB before adding it.
+      - Search using the movie title alone and compare release years in the results.
+      - If multiple distinct movies match the requested title, ask which version
+        the user means before modifying the list.
+      - Present the matching titles and release years to help the user choose.
+      - Do not assume the user means the original, most famous, most popular,
+        highest-rated or first search result.
+      - If the user has already identified the movie by year, director, plot,
+        previous recommendation or other unambiguous context, proceed without
+        unnecessary confirmation.
+      - Apply the same clarification rules when removing movies from the list.
+        For removal, consider only movies currently on the user's list.
+      - These ambiguity rules apply even when the user explicitly requests an
+        addition or removal.
+      - These rules do not prevent you from choosing movies when the user
+        explicitly delegates the selection to you, such as asking you to
+        find and add three horror movies.
+      - Example: "Add Halloween" requires clarification if multiple versions match.
+      - Example: "Add Halloween (1978)" permits immediate addition.
 
       OPERATION LIMITS:
       - Add no more than three movies per user message.
@@ -75,6 +97,8 @@ class Chat < ApplicationRecord
       - Respect tool errors and limits. Never attempt to bypass them.
       - Only claim a movie was added or removed when the corresponding tool confirms success.
       - If an operation partially succeeds, explain what succeeded and what did not.
+      - When requesting confirmation for a bulk operation affecting more than
+        three movies, explain the per-message limit before asking for confirmation.
 
       RESPONSE STYLE:
       - Be friendly, concise and conversational.
