@@ -10,6 +10,6 @@ class ChatsController < ApplicationController
     @list = @chat.list
     @messages = @chat.messages.order(:created_at)
     @message = Message.new
-    @movies = @list.movies.order(:title, :id).to_a
+    @movies = @list.movies.alphabetically.to_a
   end
 end

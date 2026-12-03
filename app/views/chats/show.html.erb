@@ -1,4 +1,4 @@
-<div class="container my-4">
+<div class="container my-4" data-controller="chat">
   <%= link_to "← #{@list.name}", list_path(@list) %>
 
   <h1 class="mt-2 mb-4">Chat for <%= @list.name %></h1>
@@ -7,7 +7,10 @@
 
     <div class="col-12 col-lg-8">
 
-      <div id="messages" class="mb-4">
+      <div id="messages"
+           class="mb-4 overflow-auto pe-3"
+           style="height: 55vh;"
+           data-chat-target="messages">
         <%= render @messages %>
       </div>
 
@@ -23,7 +26,9 @@
     </div>
 
     <aside class="col-12 col-lg-4">
-      <div id="movie_list" class="border rounded p-3">
+      <div id="movie_list"
+           class="border rounded p-3 overflow-auto"
+           style="max-height: 55vh;">
         <%= render "chats/movie_list", movies: @movies %>
       </div>
     </aside>

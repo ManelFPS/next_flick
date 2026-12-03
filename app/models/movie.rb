@@ -8,6 +8,9 @@ class Movie < ApplicationRecord
     10_770 => "TV Movie", 53 => "Thriller", 10_752 => "War", 37 => "Western"
   }.freeze
 
+  TITLE_SORT_SQL = "LOWER(REGEXP_REPLACE(movies.title, '^(the|an|a)[[:space:]]+', '', 'i'))".freeze
+  scope :alphabetically, -> { order(Arel.sql(TITLE_SORT_SQL), :title, :id) }
+
   has_many :recommendations, dependent: :destroy
   has_many :lists, through: :recommendations
 

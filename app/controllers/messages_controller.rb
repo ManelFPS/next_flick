@@ -15,7 +15,7 @@ class MessagesController < ApplicationController
   private
 
   def respond_with_messages
-    @movies = @chat.list.movies.order(:title, :id).to_a
+    @movies = @chat.list.movies.alphabetically.to_a
 
     respond_to do |format|
       format.turbo_stream
@@ -30,7 +30,7 @@ class MessagesController < ApplicationController
       format.html do
         @list = @chat.list
         @messages = @chat.messages.order(:created_at)
-        @movies = @list.movies.order(:title, :id).to_a
+        @movies = @list.movies.alphabetically.to_a
         render "chats/show", status: :unprocessable_entity
       end
     end
