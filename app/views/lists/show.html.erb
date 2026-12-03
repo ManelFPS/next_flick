@@ -9,6 +9,10 @@
 
     <!-- Manuel's exact wired actions -->
     <div class="d-flex gap-2 mt-3 mt-md-0">
+      <%= link_to "Add a new movie",
+            new_list_recommendation_path(@list),
+            class: "btn btn-success" %>
+
       <%= button_to "Chat with the assistant",
             list_chats_path(@list),
             class: "btn btn-primary" %>
