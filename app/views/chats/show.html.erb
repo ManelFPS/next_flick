@@ -1,4 +1,8 @@
-<div class="container py-3 chat-page" data-controller="chat">
+<div class="container py-3 chat-page"
+     data-controller="chat"
+     data-action="turbo:submit-start->chat#showPendingMessage
+                  turbo:submit-end@document->chat#finishSubmission
+                  turbo:before-cache@document->chat#clearPendingMessage">
   <%= link_to "← Back to list", list_path(@list), class: "nf-back" %>
 
   <header class="nf-header pb-2 mb-3 mt-2">

@@ -1,3 +1,5 @@
+<%= turbo_stream.remove "pending_user_message" %>
+
 <% if @message.persisted? %>
   <%= turbo_stream.append "messages" do %>
     <%= render "messages/message", message: @message %>
