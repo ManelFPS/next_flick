@@ -7,6 +7,11 @@
     <%= render @messages %>
   </div>
 
+  <div id="chat_feedback">
+    <%= render "messages/feedback",
+               error: flash[:alert] || @message.errors.full_messages.to_sentence.presence %>
+  </div>
+
   <div id="new_message_container">
     <%= render "messages/form", chat: @chat, message: @message %>
   </div>

@@ -1,0 +1,22 @@
+<% if @message.persisted? %>
+  <%= turbo_stream.append "messages" do %>
+    <%= render "messages/message", message: @message %>
+  <% end %>
+
+  <% if @assistant_message %>
+    <%= turbo_stream.append "messages" do %>
+      <%= render "messages/message", message: @assistant_message %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.update "new_message_container" do %>
+  <%= render "messages/form",
+             chat: @chat,
+             message: @message.persisted? ? Message.new : @message %>
+<% end %>
+
+<%= turbo_stream.update "chat_feedback" do %>
+  <%= render "messages/feedback",
+             error: @reply_error || @message.errors.full_messages.to_sentence.presence %>
+<% end %>
