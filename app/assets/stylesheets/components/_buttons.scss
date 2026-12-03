@@ -1,0 +1,86 @@
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  form {
+    margin: 0;
+  }
+
+  @media (max-width: 575px) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+
+    form:last-child {
+      margin-left: 0;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+.nf-action-danger {
+  border-color: #8f3150;
+  background: transparent;
+  color: #ff8fa3;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    border-color: #c9365a;
+    background: #3a1724;
+    color: #ffc2cd;
+  }
+}
+
+.nf-action-primary {
+  background: #8444f5;
+  color: #fff;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background: #9355ff;
+    color: #fff;
+  }
+}
+
+.nf-action-secondary {
+  border-color: #4a3570;
+  background: #1b132e;
+  color: #e4d6ff;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    border-color: #8444f5;
+    background: #251a40;
+    color: #fff;
+  }
+}
+
+.nf-action-danger {
+  background: transparent;
+  color: #ff8fa3;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    border-color: #8f3150;
+    background: #3a1724;
+    color: #ffc2cd;
+  }
+}
+
+.nf-back {
+  color: #a89fbb;
+  text-decoration: none;
+
+  &:hover {
+    color: #c4a1ff;
+  }
+}

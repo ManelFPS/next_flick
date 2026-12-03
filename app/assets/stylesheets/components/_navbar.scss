@@ -1,12 +1,53 @@
 .navbar-lewagon {
-  justify-content: space-between;
-  background: white;
+  background: #0d0916;
+  border-bottom: 1px solid rgba(144, 80, 255, 0.35);
+  padding: 12px 24px;
+
+  .nav-link {
+    color: #cfc7dd;
+    margin: 0 8px;
+
+    &:hover,
+    &.active {
+      color: #a56bff;
+    }
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(144, 80, 255, 0.7);
+  }
+
+  .dropdown-menu {
+    background: #171026;
+    border: 1px solid #9050ff;
+  }
 }
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
+.nf-logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff !important;
+
+  span {
+    color: #9050ff;
+  }
 }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+// film reel drawn in CSS
+.nf-reel {
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 24%, #0d0916 3px, transparent 4px),
+    radial-gradient(circle at 76% 50%, #0d0916 3px, transparent 4px),
+    radial-gradient(circle at 50% 76%, #0d0916 3px, transparent 4px),
+    radial-gradient(circle at 24% 50%, #0d0916 3px, transparent 4px),
+    #9050ff;
 }
