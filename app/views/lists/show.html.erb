@@ -13,7 +13,7 @@
 
     <div class="nf-actions mt-3 mt-md-0">
       <%= link_to "Add a new movie",
-            new_list_recommendation_path(@list),
+            new_recommendation_path(list_id: @list.id),
             class: "btn nf-action nf-action-secondary" %>
 
       <%= button_to list_chats_path(@list),
@@ -63,7 +63,7 @@
 
             <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
               <%= button_to "Remove from list",
-                    list_recommendation_path(@list, recommendation),
+                    recommendation_path(recommendation),
                     method: :delete,
                     class: "btn btn-sm nf-action nf-action-danger w-100",
                     form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } %>

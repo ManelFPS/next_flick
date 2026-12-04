@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_111452) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_152944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,12 +41,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_111452) do
     t.index ["chat_id"], name: "index_messages_on_chat_id"
   end
 
-  create_table "movie_lists", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "movies", force: :cascade do |t|
     t.string "title"
     t.float "rating"
@@ -57,6 +51,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_111452) do
     t.integer "tmdb_id"
     t.integer "genre_ids", default: [], null: false, array: true
     t.date "release_date"
+    t.string "director"
+    t.string "runtime"
     t.index ["tmdb_id"], name: "index_movies_on_tmdb_id", unique: true
   end
 

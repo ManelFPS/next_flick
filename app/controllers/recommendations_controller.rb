@@ -1,45 +1,23 @@
 class RecommendationsController < ApplicationController
-  def new
-    @list = List.find(params[:list_id])
-    @movie = Movie.new
-  end
+  before_action :authenticate_user!
 
-  def show
-    @list = List.find(params[:list_id])
-    @recommendation = @list.recommendations.find(params[:id])
-    @movie = @recommendation.movie
-  end
-
-  def create # rubocop:disable Metrics/MethodLength
-    @list = List.find(params[:list_id])
-    @movie = Movie.new(movie_params)
-
-    if @movie.save
-      @recommendation = Recommendation.new(
-        list: @list,
-        movie: @movie
-      )
-
-      if @recommendation.save
-        redirect_to list_path(@list)
-      else
-        render :new, status: :unprocessable_entity
-      end
-    else
-      render :new, status: :unprocessable_entity
-    end
-  end
-
-  def destroy
+  def create
     @list = current_user.lists.find(params[:list_id])
-    recommendation = @list.recommendations.find(params[:id])
-    recommendation.destroy
-    redirect_to list_path(@list), status: :see_other, notice: "Movie removed from list."
-  end
+    @movie = Movie.find(params[:movie_id])
+    @recommendation = Recommendation.find_or_initialize_by(list: @list, movie: @movie)
 
-  private
+    if @recommendation.respond_to?(:reason=) && @recommendation.reason.blank?
+      @recommendation.reason = "Added from Featured Movies"
+    end
+    if @recommendation.respond_to?(:comment=) && @recommendation.comment.blank?
+      @recommendation.comment = "Added from Featured Movies"
+    end
 
-  def movie_params
-    params.require(:movie).permit(:title, :rating, :overview, :poster_url, :release_date)
+    if @recommendation.save
+      redirect_to list_path(@list), notice: "\"#{@movie.title}\" was added to #{@list.name}!", status: :see_other
+    else
+      redirect_to movies_path, alert: "Could not add movie: #{@recommendation.errors.full_messages.to_sentence}",
+                               status: :see_other
+    end
   end
 end

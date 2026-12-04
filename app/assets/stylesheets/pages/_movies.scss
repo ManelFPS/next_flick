@@ -1,0 +1,21 @@
+// app/assets/stylesheets/pages/_movies.scss
+.movie-showcase-card {
+  background-color: #161229;
+  border: 1px solid rgba(139, 92, 246, 0.22) !important;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.25) !important;
+  }
+
+  .movie-poster-img {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .movie-poster-img {
+    transform: scale(1.03);
+  }
+}
