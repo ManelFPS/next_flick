@@ -1,0 +1,32 @@
+.nf-footer {
+  margin-top: 64px;
+  padding: 10px 0 10px;
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(to right, transparent, #8444f5, transparent) 1;
+  background: #0b0713;
+
+  p {
+    margin: 3px 0 0;
+    color: #a89fbb;
+    font-size: 0.92rem;
+  }
+
+  .nf-footer-logo {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    span {
+      color: #9050ff;
+    }
+  }
+}
+
+.nf-footer-bottom {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #1d162c;
+  color: #8b829f;
+  font-size: 0.85rem;
+}
