@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <mask id="reel">
+    <circle cx="12" cy="12" r="12" fill="white"/>
+    <circle cx="7.2" cy="7.2" r="3" fill="black"/>
+    <circle cx="16.8" cy="7.2" r="3" fill="black"/>
+    <circle cx="7.2" cy="16.8" r="3" fill="black"/>
+    <circle cx="16.8" cy="16.8" r="3" fill="black"/>
+    <circle cx="12" cy="12" r="1.5" fill="black"/>
+  </mask>
+  <circle cx="12" cy="12" r="12" fill="#9050ff" mask="url(#reel)"/>
+</svg>
