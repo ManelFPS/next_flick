@@ -1,14 +1,32 @@
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
+<div class="container py-4 nf-form-page">
 
-      <div class="card shadow p-4">
-        <h2 class="text-center mb-4">Create a movie list</h2>
+  <%= link_to "← Back to My Lists", lists_path, class: "nf-back" %>
 
-        <%= simple_form_for @list do |f| %>
-          <%= f.input :name, placeholder: "List name" %>
-          <%= f.input :image_url, placeholder: "Paste Image URL" %>
+  <div class="nf-form-card mt-3">
 
-          <%= f.submit "Create List", class: "btn btn-success w-100 mt-3" %>
-        <% end %>
-      </div>
+    <header class="nf-form-header">
+      <span class="nf-reel" aria-hidden="true"></span>
+
+      <h1>Create a new list</h1>
+      <p>Give your next movie collection a name.</p>
+    </header>
+
+    <%= simple_form_for @list do |f| %>
+
+      <%= f.input :name,
+            label: "List name",
+            placeholder: "e.g. Saturday Movie Night" %>
+
+      <%= f.input :image_url,
+            label: "Cover image URL (optional)",
+            placeholder: "https://...",
+            required: false,
+            hint: "Leave this blank to automatically use a movie poster." %>
+
+      <%= f.submit "Create list",
+            class: "btn nf-action-primary nf-form-submit w-100 mt-3" %>
+
+    <% end %>
+
+  </div>
+</div>

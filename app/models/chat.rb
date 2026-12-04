@@ -6,6 +6,7 @@ class Chat < ApplicationRecord
   has_many :messages, dependent: :destroy
 
   validates :list_id, uniqueness: true
+  validate :list_belongs_to_user
 
   def ai_reply(user_message)
     raise ActiveRecord::RecordNotFound unless list.user_id == user_id
@@ -28,6 +29,13 @@ class Chat < ApplicationRecord
   end
 
   private
+
+  def list_belongs_to_user
+    return if list.blank? || user.blank?
+    return if list.user_id == user_id
+
+    errors.add(:list, "must belong to the chat's user")
+  end
 
   def system_prompt
     <<~PROMPT

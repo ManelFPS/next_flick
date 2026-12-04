@@ -1,6 +1,9 @@
 class MessagesController < ApplicationController
   def create
-    @chat = current_user.chats.find(params[:chat_id])
+    @chat = current_user.chats
+                        .joins(:list)
+                        .where(lists: { user_id: current_user.id })
+                        .find(params[:chat_id])
     @message = @chat.messages.build(message_params)
     @message.role = "user"
 
