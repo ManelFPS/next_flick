@@ -13,7 +13,7 @@
 
     <div class="nf-actions mt-3 mt-md-0">
       <%= link_to "Add a new movie",
-            new_recommendation_path(list_id: @list.id),
+            new_list_recommendation_path(@list),
             class: "btn nf-action nf-action-secondary" %>
 
       <%= button_to list_chats_path(@list),
@@ -39,14 +39,23 @@
           <div class="card h-100 nf-movie-card">
 
             <% if movie.respond_to?(:poster_url) && movie.poster_url.present? %>
-              <%= image_tag movie.poster_url,
-                            alt: movie.title,
-                            class: "card-img-top nf-movie-poster" %>
+              <%= link_to list_recommendation_path(@list, recommendation),
+              class: "nf-movie-poster-link" do %>
+
+                <%= image_tag movie.poster_url,
+                alt: movie.title,
+                class: "card-img-top nf-movie-poster" %>
+
+              <% end %>
             <% end %>
 
             <div class="card-body d-flex flex-column">
               <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
-                <h5 class="card-title mb-0"><%= movie.title %></h5>
+                <h5 class="card-title mb-0">
+                  <%= link_to movie.title,
+                        list_recommendation_path(@list, recommendation),
+                        class: "nf-movie-title-link" %>
+                </h5>
 
                 <% if movie.respond_to?(:rating) && movie.rating.present? %>
                   <span class="nf-movie-rating">
@@ -63,7 +72,7 @@
 
             <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
               <%= button_to "Remove from list",
-                    recommendation_path(recommendation),
+                    list_recommendation_path(@list, recommendation),
                     method: :delete,
                     class: "btn btn-sm nf-action nf-action-danger w-100",
                     form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } %>

@@ -1,46 +1,111 @@
-<div class="container my-5">
-  <div class="mb-4">
-    <%= link_to list_path(@list), class: "btn btn-outline-secondary btn-sm" do %>
-      <i class="fa-solid fa-arrow-left"></i> Back to <%= @list.name %>
-    <% end %>
-  </div>
+<div class="container py-4 nf-recommendation-show">
 
-  <div class="card shadow-sm border-0 overflow-hidden">
-    <div class="row g-0">
-      <% if @recommendation.respond_to?(:poster_url) && @recommendation.poster_url.present? %>
-        <div class="col-md-4">
-          <%= image_tag @recommendation.poster_url, alt: @recommendation.title, class: "img-fluid w-100 h-100 object-fit-cover" %>
-        </div>
-      <% end %>
+  <%= link_to "← Back to #{@list.name}",
+        list_path(@list),
+        class: "nf-back" %>
 
-      <div class="<%= (@recommendation.respond_to?(:poster_url) && @recommendation.poster_url.present?) ? 'col-md-8' : 'col-12' %>">
-        <div class="card-body p-4 d-flex flex-column h-100">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <h1 class="card-title h2 mb-0"><%= @recommendation.title %></h1>
+  <article class="nf-movie-detail mt-3">
 
-            <% if @recommendation.respond_to?(:rating) && @recommendation.rating.present? %>
-              <span class="badge bg-warning text-dark fs-6">
-                <i class="fa-solid fa-star"></i> <%= @recommendation.rating %> / 10
+    <div class="row g-4 g-lg-5">
+
+      <!-- Movie poster -->
+      <div class="col-12 col-md-5 col-lg-4">
+
+        <% if @movie.poster_url.present? %>
+          <%= image_tag @movie.poster_url,
+                alt: "#{@movie.title} poster",
+                class: "nf-detail-poster" %>
+        <% else %>
+          <div class="nf-detail-poster nf-detail-placeholder">
+            <i class="fa fa-film" aria-hidden="true"></i>
+            <span>No poster available</span>
+          </div>
+        <% end %>
+
+      </div>
+
+      <!-- Movie information -->
+      <div class="col-12 col-md-7 col-lg-8 d-flex flex-column">
+
+        <header class="nf-detail-header">
+
+          <h1><%= @movie.title %></h1>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+
+            <% if @movie.release_date.present? %>
+              <span class="nf-detail-year">
+                <%= @movie.release_date.year %>
               </span>
             <% end %>
+
+            <% if @movie.rating.present? %>
+              <span class="nf-detail-rating">
+                <span aria-hidden="true">★</span>
+                <%= number_with_precision(@movie.rating, precision: 1) %>/10
+              </span>
+            <% end %>
+
           </div>
 
-          <h5 class="text-muted mt-2">Overview</h5>
-          <p class="card-text fs-5 lh-base">
-            <%= @recommendation.overview.presence || "No overview available for this movie." %>
+          <% if @movie.genre_ids.present? && @movie.genre_names.any? %>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+
+              <% @movie.genre_names.each do |genre| %>
+                <span class="nf-detail-genre"><%= genre %></span>
+              <% end %>
+
+            </div>
+          <% end %>
+
+        </header>
+
+        <!-- Overview -->
+        <section class="nf-detail-overview mt-4">
+
+          <h2>Overview</h2>
+
+          <% if @movie.overview.present? %>
+            <p><%= @movie.overview %></p>
+          <% else %>
+            <p>No overview available for this movie.</p>
+          <% end %>
+
+        </section>
+
+        <!-- Collection actions -->
+        <div class="nf-detail-actions mt-auto pt-4">
+
+          <p class="nf-detail-collection">
+            <i class="fa fa-check-circle me-1" aria-hidden="true"></i>
+            Added to <strong><%= @list.name %></strong>
           </p>
 
-          <div class="mt-auto pt-4 border-top d-flex justify-content-between align-items-center">
-            <%= link_to "Back to list", list_path(@list), class: "btn btn-secondary" %>
+          <div class="nf-actions">
 
-            <%= link_to recommendation_path(@recommendation),
-                        data: { turbo_method: :delete, turbo_confirm: "Remove #{@recommendation.title} from #{@list.name}?" },
-                        class: "btn btn-outline-danger" do %>
-              <i class="fa-regular fa-trash-can"></i> Remove from list
+            <%= button_to list_chats_path(@list),
+                  class: "btn nf-action nf-action-primary" do %>
+              <span class="me-1" aria-hidden="true">✦</span> Ask NextFlick
             <% end %>
+
+            <%= button_to "Remove from list",
+                  list_recommendation_path(@list, @recommendation),
+                  method: :delete,
+                  class: "btn nf-action nf-action-danger",
+                  form: {
+                    data: {
+                      turbo_confirm: "Remove \"#{@movie.title}\" from this list?"
+                    }
+                  } %>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
-  </div>
+
+  </article>
+
 </div>

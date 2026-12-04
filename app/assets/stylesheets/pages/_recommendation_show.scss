@@ -1,0 +1,135 @@
+.nf-recommendation-show {
+  .nf-movie-detail {
+    padding: 32px;
+    background: #151023;
+    border: 1px solid #2b2140;
+    border-radius: 12px;
+  }
+
+  // Movie poster
+
+  .nf-detail-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background: #0d0916;
+    border-radius: 10px;
+  }
+
+  .nf-detail-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #1b132e;
+    color: #a89fbb;
+
+    i {
+      font-size: 3rem;
+      color: #a56bff;
+    }
+  }
+
+  // Movie information
+
+  .nf-detail-header {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #2b2140;
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f7f4fc;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .nf-detail-year {
+    color: #a89fbb;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .nf-detail-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #2c1b52;
+    color: #e4d6ff;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    span {
+      color: #a56bff;
+    }
+  }
+
+  .nf-detail-genre {
+    padding: 5px 12px;
+    background: #1b132e;
+    border: 1px solid #4a3570;
+    border-radius: 20px;
+    color: #e4d6ff;
+    font-size: 0.8rem;
+  }
+
+  // Overview
+
+  .nf-detail-overview {
+    h2 {
+      margin-bottom: 12px;
+      color: #f7f4fc;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: #bdb4cf;
+      font-size: 1rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // Collection actions
+
+  .nf-detail-actions {
+    .nf-action {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  }
+
+  .nf-detail-collection {
+    color: #a89fbb;
+    font-size: 0.9rem;
+
+    i {
+      color: #a56bff;
+    }
+
+    strong {
+      color: #e4d6ff;
+    }
+  }
+
+  // Responsive layout
+
+  @media (max-width: 767px) {
+    .nf-movie-detail {
+      padding: 20px;
+    }
+
+    .nf-detail-poster {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+  }
+}

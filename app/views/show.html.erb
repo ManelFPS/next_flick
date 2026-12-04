@@ -1,55 +1,70 @@
+<<<<<<< HEAD
 <div class="container py-5">
-  <div class="mb-4">
-    <%= link_to "← Back to Movies", movies_path, class: "btn btn-outline-light btn-sm px-3" %>
-  </div>
+  <!-- Header Banner -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom">
+    <div>
+      <%= link_to "← Back to My Lists", lists_path, class: "text-muted text-decoration-none small" %>
+      <h1 class="mt-2 mb-1"><%= @list.name %></h1>
+      <span class="badge bg-secondary"><%= pluralize(@movies.count, "movie") %></span>
+    </div>
 
-  <div class="card movie-showcase-card border-0 shadow-lg p-4">
-    <div class="row g-4 align-items-center">
-      <div class="col-md-4 text-center">
-        <%= image_tag @movie.poster_url,
-                      alt: @movie.title,
-                      class: "img-fluid rounded shadow",
-                      style: "max-height: 460px; object-fit: cover;" %>
-      </div>
+    <!-- Keep Manuel's two wired actions here (replace the paths below with his exact helpers from master) -->
+    <div class="d-flex gap-2 mt-3 mt-md-0">
+      <%= button_to "Create with the assistant",
+            list_chats_path(@list),
+            method: :post,
+            class: "btn btn-success" %>
 
-      <div class="col-md-8 text-white">
-        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-          <h1 class="fw-bold mb-0"><%= @movie.title %></h1>
-          <span class="badge fs-6 px-3 py-2" style="background-color: #7c3aed;">
-            ★ <%= number_with_precision(@movie.rating, precision: 1) %> / 10
-          </span>
-        </div>
-
-        <% release_year = @movie.try(:release_year) || @movie.try(:release_date)&.to_s&.first(4) %>
-        <% if release_year.present? %>
-          <p class="text-white-50 fs-5 mb-4">
-            <strong class="text-white">Release Year:</strong> <%= release_year %>
-          </p>
-        <% end %>
-
-        <h5 class="fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.05em;">Short Story</h5>
-        <p class="fs-6 lh-lg text-light mb-4">
-          <%= @movie.overview.presence || "No synopsis available for this title yet." %>
-        </p>
-
-        <hr class="border-secondary my-4">
-
-        <% if @lists.any? %>
-          <%= form_with url: recommendations_path, method: :post, local: true, class: "row g-2 align-items-center" do |f| %>
-            <%= hidden_field_tag :movie_id, @movie.id %>
-            <div class="col-sm-6 col-md-5">
-              <%= select_tag :list_id,
-                             options_from_collection_for_select(@lists, :id, :name),
-                             class: "form-select bg-dark text-white border-secondary" %>
-            </div>
-            <div class="col-sm-6 col-md-4">
-              <%= f.submit "+ Add to My Lists", class: "btn text-white fw-semibold w-100", style: "background-color: #7c3aed;" %>
-            </div>
-          <% end %>
-        <% else %>
-          <%= link_to "Create a List to Save This Movie", new_list_path, class: "btn text-white fw-semibold", style: "background-color: #7c3aed;" %>
-        <% end %>
-      </div>
+      <%= link_to "Delete this list",
+            list_path(@list),
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this list?" },
+            class: "btn btn-outline-danger" %>
     </div>
   </div>
+
+  <!-- Movies Grid -->
+  <% if @movies.any? %>
+    <div class="row g-4">
+      <% @movies.each do |movie| %>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <% if movie.poster_url.present? %>
+              <%= image_tag movie.poster_url, alt: movie.title, class: "card-img-top", style: "height: 320px; object-fit: cover;" %>
+            <% end %>
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title mb-0"><%= movie.title %></h5>
+                <% if movie.rating.present? %>
+                  <span class="badge bg-warning text-dark">★ <%= movie.rating %></span>
+                <% end %>
+              </div>
+              <p class="card-text text-muted small flex-grow-1"><%= movie.overview %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="text-center py-5 bg-light rounded-3">
+      <h4 class="mb-2">No movies in this list yet</h4>
+      <p class="text-muted mb-3">Use the AI assistant to get movie recommendations for "<%= @list.name %>".</p>
+    </div>
+  <% end %>
 </div>
+=======
+<h1><%= @list.name %></h1>
+<p><%= pluralize(@recommendations.size, "movie") %></p>
+
+<% if @recommendations.any? %>
+  <ul>
+    <% @recommendations.each do |recommendation| %>
+      <li><%= recommendation.movie.title %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This list is empty. Chat with the assistant to add some movies!</p>
+<% end %>
+
+<%= button_to "Chat with the assistant", list_chats_path(@list), class: "btn btn-primary mb-3" %>
+<%= button_to "Delete this list", list_path(@list), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete \"#{@list.name}\"? This can't be undone." } } %>
+>>>>>>> origin/master

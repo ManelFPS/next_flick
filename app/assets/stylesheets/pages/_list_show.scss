@@ -81,4 +81,27 @@
       color: #bdb4cf;
     }
   }
+  .nf-movie-title-link {
+    color: #f7f4fc;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: #a56bff;
+    }
+  }
+
+.nf-movie-poster-link {
+  display: block;
+  overflow: hidden;
+
+  img {
+      transition: filter 0.2s ease;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      filter: brightness(1.12);
+    }
+  }
 }

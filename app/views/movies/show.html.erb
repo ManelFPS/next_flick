@@ -1,55 +1,10 @@
 <div class="container py-5">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <%= link_to "← Back to Movies", movies_path, class: "btn btn-outline-light btn-sm px-3" %>
-    <%= link_to "Go to My Lists", lists_path, class: "btn btn-outline-light btn-sm px-3" %>
-  </div>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h1><%= @movie.title %></h1>
+      <p class="lead"><%= @movie.overview %></p>
 
-  <div class="card text-white shadow-lg p-4" style="background-color: #161229; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 16px;">
-    <div class="row g-4 align-items-center">
-      <div class="col-md-4 text-center">
-        <%= image_tag @movie.poster_url,
-                      alt: @movie.title,
-                      class: "img-fluid rounded shadow",
-                      style: "max-height: 460px; object-fit: cover; background-color: #0d0a1a;" %>
-      </div>
-
-      <div class="col-md-8 text-white">
-        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-          <h1 class="fw-bold mb-0"><%= @movie.title %></h1>
-          <span class="badge fs-6 px-3 py-2" style="background-color: #7c3aed;">
-            ★ <%= number_with_precision(@movie.rating, precision: 1) %> / 10
-          </span>
-        </div>
-
-        <% release_year = @movie.try(:release_year) || @movie.try(:release_date)&.to_s&.first(4) %>
-        <p class="text-white-50 fs-5 mb-4">
-          <strong class="text-white">Release Year:</strong> <%= release_year.presence || "N/A" %>
-        </p>
-
-        <h5 class="fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.05em;">Short Story</h5>
-        <p class="fs-6 lh-lg text-light mb-4">
-          <%= @movie.overview.presence || "No synopsis available for this title yet." %>
-        </p>
-
-        <hr class="border-secondary my-4">
-
-        <% if @lists.any? %>
-          <%= form_with url: recommendations_path, method: :post, data: { turbo: false }, class: "row g-2 align-items-center" do |f| %>
-            <%= hidden_field_tag :movie_id, @movie.id %>
-            <div class="col-sm-6 col-md-5">
-              <%= select_tag :list_id,
-                             options_from_collection_for_select(@lists, :id, :name),
-                             class: "form-select text-white border-secondary",
-                             style: "background-color: #0d0a1a;" %>
-            </div>
-            <div class="col-sm-6 col-md-4">
-              <%= f.submit "+ Add to My Lists", class: "btn text-white fw-semibold w-100", style: "background-color: #7c3aed;" %>
-            </div>
-          <% end %>
-        <% else %>
-          <%= link_to "Create a List to Save This Movie", new_list_path, class: "btn text-white fw-semibold", style: "background-color: #7c3aed;" %>
-        <% end %>
-      </div>
+      <%= link_to "Back to lists", lists_path, class: "btn btn-outline-secondary mt-3" %>
     </div>
   </div>
 </div>
