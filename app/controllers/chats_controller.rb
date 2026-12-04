@@ -6,7 +6,10 @@ class ChatsController < ApplicationController
   end
 
   def show
-    @chat = current_user.chats.find(params[:id])
+    @chat = current_user.chats
+                        .joins(:list)
+                        .where(lists: { user_id: current_user.id })
+                        .find(params[:id])
     @list = @chat.list
     @messages = @chat.messages.order(:created_at)
     @message = Message.new

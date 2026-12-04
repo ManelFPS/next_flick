@@ -2,6 +2,7 @@
 @import "home";
 @import "chat";
 @import "list_show";
+@import "recommendation_show";
 .nf-header {
   border-bottom: 1px solid #2b2140;
 
@@ -54,4 +55,18 @@
   border: 1px dashed #4a3570;
   border-radius: 12px;
   color: #bdb4cf;
+}
+
+.nf-list-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: #2c1b52;
+  color: #e4d6ff;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.nf-cover img {
+  object-position: center 20%;
 }

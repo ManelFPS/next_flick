@@ -2,7 +2,10 @@
   <header class="d-flex flex-wrap gap-3 justify-content-between align-items-end pb-4 mb-4 nf-header">
     <div>
       <h1>My Lists</h1>
-      <p><%= pluralize(@lists.size, "list") %> in your collection</p>
+
+      <span class="nf-list-count mt-2">
+        <%= pluralize(@lists.size, "list") %>
+      </span>
     </div>
     <%= link_to "+ New list", new_list_path, class: "btn nf-btn" %>
   </header>
