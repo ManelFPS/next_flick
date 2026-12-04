@@ -12,20 +12,28 @@
     </div>
 
     <div class="nf-actions mt-3 mt-md-0">
-      <%= link_to "Add a new movie",
-            new_list_recommendation_path(@list),
-            class: "btn nf-action nf-action-secondary" %>
+      <%= link_to new_list_recommendation_path(@list), class: "btn nf-action nf-add" do %>
+        <span class="nf-add-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span></span>
+      <% end %>
 
       <%= button_to list_chats_path(@list),
           class: "btn nf-action nf-action-primary" do %>
         <span class="me-1" aria-hidden="true">✦</span> Ask NextFlick
       <% end %>
-
-      <%= button_to "Delete this list",
-            list_path(@list),
+      <%= button_to list_path(@list),
             method: :delete,
-            class: "btn nf-action nf-action-danger",
-            form: { data: { turbo_confirm: "Delete \"#{@list.name}\"? This can't be undone." } } %>
+            class: "btn nf-action nf-delete",
+            form: { data: { turbo_confirm: "Do you really want to delete the list \"#{@list.name}\"? This can't be undone." } } do %>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
+        </svg>
+        <span></span>
+      <% end %>
     </div>
   </div>
 
@@ -61,12 +69,18 @@
               <% end %>
             </div>
 
-            <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-              <%= button_to "Remove from list",
-                    list_recommendation_path(@list, recommendation),
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3" class="card h-100 shadow-sm border-0 position-relative nf-movie">
+              <%= button_to list_recommendation_path(@list, recommendation),
                     method: :delete,
-                    class: "btn btn-sm nf-action nf-action-danger w-100",
-                    form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } %>
+                    class: "nf-remove",
+                    form_class: "nf-remove-form",
+                    title: "Remove from list",
+                    aria: { label: "Remove #{movie.title} from list" },
+                    form: { data: { turbo_confirm: "Remove \"#{movie.title}\" from this list?" } } do %>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
+                </svg>
+              <% end %>
             </div>
 
           </div>
@@ -80,7 +94,7 @@
       <h4 class="mb-2">This list is empty</h4>
 
       <p class="mb-0">
-        Chat with the assistant to add some movies to "<%= @list.name %>"!
+        Chat with the assistant to add some movies <strong>or</strong> add manually to "<%= @list.name %>"!
       </p>
     </div>
   <% end %>

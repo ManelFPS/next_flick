@@ -84,3 +84,87 @@
     color: #c4a1ff;
   }
 }
+
+.nf-delete {
+  gap: 8px;
+  border-color: rgba(255, 92, 122, 0.4);
+  background: rgba(255, 92, 122, 0.08);
+  color: #ff8fa3;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    border-color: #d63a5c;
+    background: #d63a5c;
+    color: #fff;
+  }
+}
+
+.nf-add {
+  gap: 8px;
+  border-color: rgba(144, 80, 255, 0.55);
+  background: rgba(144, 80, 255, 0.12);
+  color: #e4d6ff;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    border-color: #9050ff;
+    background: rgba(144, 80, 255, 0.25);
+    color: #fff;
+  }
+
+  .nf-add-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #8444f5;
+    color: #fff;
+    transition: transform 0.2s;
+  }
+
+  &:hover .nf-add-icon {
+    transform: rotate(90deg);
+  }
+}
+.nf-remove-form {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+}
+// leaves room for the icon below the text
+.nf-movie > .card-body {
+  padding-bottom: 56px;
+}
+
+.nf-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(13, 9, 22, 0.8);
+  color: #ff8fa3;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #d63a5c;
+    background: #d63a5c;
+    color: #fff;
+    transform: scale(1.08);
+  }
+}
+
+// keeps the title clear of the icon when a movie has no poster
+.nf-movie > .card-body:first-child {
+  padding-top: 56px;
+}
