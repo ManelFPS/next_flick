@@ -1,11 +1,71 @@
-<h2>Add movie to <%= @list.name %><h2>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
 
-<%= simple_form_for @movie, url: list_recommendations_path(@list) do |f| %>
-  <%= f.input :title %>
-  <%= f.input :rating %>
-  <%= f.input :overview %>
-  <%= f.input :poster_url %>
-  <%= f.input :release_date %>
+      <div class="card border-0 shadow-lg p-4"
+            style="background-color: #253451; border-radius: 16px;">
 
-  <%= f.submit "Add movie" %>
-<% end %>
+        <div class="text-center mb-4">
+          <h2 class="fw-fold" style="color: #F8FAFC;">
+           🎬 Add a Movie
+          </h2>
+          <p style="color: #94A3B8;">
+            Add your favorite movie to this list
+          </p>
+        </div>
+
+        <%= simple_form_for @movie, url: list_recommendations_path(@list) do |f| %>
+
+          <div class="mb-3">
+            <%= f.input :title,
+                label: "Movie title",
+                placeholder: "Enter movie title",
+                input_html: { class: "form-control bg-dark text-light border-secondary" },
+                label_html: { class: "form-label text-light" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.input :rating,
+                placeholder: "e.g. 8.5",
+                input_html: { class: "form-control bg-dark text-light border-secondary" },
+                label_html: { class: "form-label text-light" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.input :overview,
+                placeholder: "What is this movie about?",
+                input_html: { class: "form-control bg-dark text-light border-secondary" },
+                label_html: { class: "form-label text-light" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.input :poster_url,
+                placeholder: "Paste Movie URL",
+                input_html: { class: "form-control bg-dark text-light border-secondary" },
+                label_html: { class: "form-label text-light" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.input :release_date,
+                start_year: 1900,
+                end_year: Date.today.year,
+                order: [:day, :month, :year],
+                input_html: { class: "form-control bg-dark text-light border-secondary" },
+                label_html: { class: "form-label text-light" } %>
+          </div>
+
+          <%= f.submit "Add Movie",
+              class: "btn w-100 fw-semibold mt-3",
+              style: "background-color: #8B5CF6; color: #FFFFFF; border-radius: 8px; padding: 12px" %>
+
+        <% end %>
+
+        <%= link_to "Back to list",
+            list_path(@list),
+            class: "btn w-100 mt-2",
+            style: "background-color: #151f35; color: #C4B5FD; border: 1px solid #8B5CF6; border-radius: 8px;"%>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,11 +1,14 @@
-<div class="container mt-4">
-  <h1>Create new Movie list</h1>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
 
-  <%= simple_form_for @list do |f| %>
-    <%= f.input :name, placeholder: "Enter list name" %>
-    <%= f.input :image_url, placeholder: "Paste image URL" %>
-    <%= f.submit "Create new movie list", class: "btn btn-primary" %>
-  <% end %>
+      <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Create a movie list</h2>
 
-  <%= link_to "My Movie lists", lists_path, class: "btn btn-secondary mt-3" %>
-</div>
+        <%= simple_form_for @list do |f| %>
+          <%= f.input :name, placeholder: "List name" %>
+          <%= f.input :image_url, placeholder: "Paste Image URL" %>
+
+          <%= f.submit "Create List", class: "btn btn-success w-100 mt-3" %>
+        <% end %>
+      </div>
